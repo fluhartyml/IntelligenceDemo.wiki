@@ -18,7 +18,7 @@ This is the companion app for the *Claude's X26 Swift6 Bible* chapter that teach
 
 IntelligenceDemo (codename *Page Capture*) is a tiny utility that turns a photo of any page into selectable, copyable text. Point your camera at a sign, receipt, recipe card, business card, or handwritten note; pick the photo from your library; the app extracts the text using Apple's on-device OCR.
 
-It is not a document scanner — the system Photos library is the input, no scan crop or perspective correction. For perspective-corrected document scanning, see the companion app *Snap&ScanKeeper* — taught in the book's evolution chapter and on GitHub at [github.com/fluhartyml/Snap-ScanKeeper](https://github.com/fluhartyml/Snap-ScanKeeper). This app focuses on the OCR pipeline itself.
+It is not a document scanner — the system Photos library is the input, no scan crop or perspective correction. For perspective-corrected document scanning, see the companion app *Snap&ScanKeeper* — taught in the book's evolution chapter and documented at [github.com/fluhartyml/Snap-ScanKeeper/wiki](https://github.com/fluhartyml/Snap-ScanKeeper/wiki). This app focuses on the OCR pipeline itself.
 
 ## What you'll see
 
