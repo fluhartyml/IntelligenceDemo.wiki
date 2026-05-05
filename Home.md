@@ -61,6 +61,8 @@ That's the whole loop in Phase 1.
 
 None required. Phase 1 uses Apple's `PhotosPicker` control, which lets you pick a photo without granting the app blanket access to your photo library. iOS hands the picked image to the app and nothing else.
 
+If you're surprised the app didn't ask "Allow access to Photos?" — that's intentional, and the architecture is explained in **Developer's Manual → [Why no permission prompt?](Home#why-no-permission-prompt)**.
+
 Future phases that add a live camera-capture mode will request `NSCameraUsageDescription` at that time.
 
 ## Privacy
@@ -136,6 +138,43 @@ No service layer, no view models, no coordinators. The chapter teaches OCR as a 
 None added in Phase 1. `PhotosPicker` does not require `NSPhotoLibraryUsageDescription` because iOS hands the chosen photo to the app via the system picker without granting library-wide access.
 
 The wizard's stock `IntelligenceDemo.entitlements` and `Info.plist` are left as-is.
+
+## Why no permission prompt?
+
+Long-time iOS developers expect a "Photos" permission alert any time an app touches the photo library. IntelligenceDemo doesn't trigger one — and that's by design, not an oversight. The reason is which framework the app uses.
+
+**Two doors into the photo library:**
+
+| Framework | What it gives | Permission needed? |
+|---|---|---|
+| `PhotosUI` (used here) | `PhotosPicker` — a system-process picker that runs outside the app's sandbox | **No** |
+| `Photos` (not imported) | `PHPhotoLibrary`, `PHAsset` — direct access to the photo library | **Yes** — `NSPhotoLibraryUsageDescription` required |
+
+**The architecture: user-mediated access.**
+
+`PhotosPicker` doesn't run inside the app. When the user taps "Pick a photo," iOS launches a system process (Apple's code, not the app's) that displays the photo library. That process knows which photo the user picked. Only the picked photo's data is then copied into the app's sandbox. The app itself never read the library.
+
+The sandbox is intact — actually more strictly enforced than the old way. What changed is that Apple built an architecture where the app doesn't need to *ask* permission for what it never *sees*. The user's deliberate pick *is* the permission grant. Apple calls this "user-mediated access."
+
+**The librarian analogy.** Imagine the photo library as a locked archive. The old way: you (the app) ask the building manager (the user) for the master key, and once you have it you can browse every aisle. The new way: a librarian (`PhotosPicker`) stands inside the locked room. You hand the librarian a request slip ("show the user their library"); the user points to the file they want; the librarian carries that one file out to you. The archive was never opened to you, so no master key was ever needed.
+
+**Same pattern, other frameworks:**
+- `DocumentPicker` — pick a file from anywhere, no Files-app permission required
+- `ShareSheet` — send content to a recipient, no Contacts permission required
+- Drag-and-drop from another app — no special permission
+
+The pattern: a system-process intermediary handles user input, the app receives only what the user explicitly chose to share.
+
+**Receipts (verifiable in this repo):**
+
+- `Info.plist` contains no `NSPhotoLibraryUsageDescription` key
+- `ContentView.swift` imports `PhotosUI`, not `Photos`
+- No call to `PHPhotoLibrary.requestAuthorization` exists anywhere
+- The screenshot sequence (figures 01 → 02) shows the picker opening directly with no intervening permission alert
+
+Apple's docs: see [PhotosPicker](https://developer.apple.com/documentation/photoskit/photospicker) and the iOS privacy guidance in the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/privacy).
+
+**When you'd choose the other path.** `PHPhotoLibrary` (with permission) is the right call when an app needs library-wide queries — for example, "find every photo taken at a given GPS location" or "build a thumbnail grid of recent photos with custom UI." For OCR-on-one-photo, the picker is the right fit; the chapter teaches OCR, and the picker keeps the privacy story clean.
 
 ## Build and distribute
 

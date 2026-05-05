@@ -20,6 +20,7 @@
 - [Source file index](Home#source-file-index)
 - [Frameworks and APIs](Home#frameworks-and-apis)
 - [Entitlements and Info.plist](Home#entitlements-and-infoplist)
+- [Why no permission prompt?](Home#why-no-permission-prompt)
 - [Build and distribute](Home#build-and-distribute)
 - [Symptom → recovery](Home#symptom--recovery)
 - [Decision log](Home#decision-log)
