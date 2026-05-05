@@ -22,15 +22,37 @@ IntelligenceDemo is not a document scanner — the system Photos library is the 
 
 ## What you'll see
 
-When you open the app, you'll see a single screen with a "Pick a photo" button and a short hint about what the app does. Tap the button, pick any photo from your library, and the app shows the photo plus the text it extracted from it.
+When you open the app, you'll see a single screen with the title **Page Capture**, a "Pick a photo" button, and a short hint about what the app does.
 
-If a photo has no readable text, the app says so. If recognition fails for some reason, the error is shown inline.
+<p align="center">
+  <img src="images/01-launch-empty-state.png" alt="Empty launch state" width="360">
+</p>
+
+Tap **Pick a photo** and the system Photos picker opens. Notice the "Private Access to Photos" banner — IntelligenceDemo can only see the items you select, not your entire library.
+
+<p align="center">
+  <img src="images/02-photos-picker-private-access.png" alt="Photos picker with private access" width="360">
+</p>
+
+Pick any photo with text on it. IntelligenceDemo shows the photo and runs OCR.
+
+<p align="center">
+  <img src="images/03-photo-picked-displayed.png" alt="Picked photo displayed" width="360">
+</p>
+
+The extracted text appears below the photo. Tap-and-hold to select and copy.
+
+<p align="center">
+  <img src="images/04-extracted-text.png" alt="Extracted text" width="360">
+</p>
+
+If a photo has no readable text, IntelligenceDemo says so. If recognition fails for some reason, the error is shown inline.
 
 ## How to use
 
 1. Tap **Pick a photo**.
 2. The system Photos picker opens. Choose any photo with text on it.
-3. The app displays the photo, then runs OCR.
+3. IntelligenceDemo displays the photo, then runs OCR.
 4. The extracted text appears below the photo. Tap-and-hold to select and copy.
 
 That's the whole loop in Phase 1.
@@ -73,7 +95,7 @@ Bugs, feature requests, and feedback land via the GitHub repo at [github.com/flu
 | Display name | IntelligenceDemo |
 | Repo | [github.com/fluhartyml/IntelligenceDemo](https://github.com/fluhartyml/IntelligenceDemo) |
 | Bundle ID | `com.Claudes-X26-Swift-Bible.IntelligenceDemo` |
-| Platform | iPhone (iOS) — iPad and Mac support deferred to a later phase |
+| Platform | iPhone + iPad (iOS family) — Mac support deferred to a later phase |
 | Min deployment target | iOS 26 |
 | Version | v0.1 (Phase 1 of 5) |
 
@@ -162,10 +184,14 @@ Phase 1 has not been distributed. App Store submission waits for Phases 2–4 to
 
 # Companion figures
 
-| Figure | File |
-|---|---|
-| Icon — light variant | `images/icon-light.png` |
-| Icon — dark variant | `images/icon-dark.png` |
+| # | Figure | File |
+|---|---|---|
+| — | Icon — light variant | `images/icon-light.png` |
+| — | Icon — dark variant | `images/icon-dark.png` |
+| 01 | Empty launch state | `images/01-launch-empty-state.png` |
+| 02 | Photos picker (Private Access) | `images/02-photos-picker-private-access.png` |
+| 03 | Photo picked and displayed | `images/03-photo-picked-displayed.png` |
+| 04 | Extracted text | `images/04-extracted-text.png` |
 
 <p align="center">
   <img src="images/icon-light.png" alt="Light variant" width="180">
@@ -173,4 +199,4 @@ Phase 1 has not been distributed. App Store submission waits for Phases 2–4 to
   <img src="images/icon-dark.png" alt="Dark variant" width="180">
 </p>
 
-Real-iPhone screenshots will be added as the app accumulates verified flows. Phase 1 just shipped, so no live-app figures yet.
+Phase 1 verified on iPad (1488×2266) — `PhotosPicker`, `VNRecognizeTextRequest`, and the SwiftUI layout all worked unchanged on the iPad form factor.
